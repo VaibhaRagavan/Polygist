@@ -23,10 +23,10 @@ A multimodal summarization app built with Streamlit. Upload a PDF, image, audio/
 ```
 Polygist/
 ├── app.py            # Streamlit UI + orchestration — routes input (file/URL) to the
-│                      # right pipeline for both tabs, holds session_state
+│                      
 ├── extraction.py      # Bedrock calls — image_extraction (single-shot image summary),
 │                      # pdf_extraction (pdfplumber text pull), generate_summary
-│                      # (domain-aware for video, concise for everything else)
+│                      
 ├── transcribe.py       # AWS Transcribe + S3 — upload_to_s3, start_transcription_job,
 │                       # get_transcription (polling), delete_from_s3 (cleanup)
 ├── validation.py        # ffprobe wrapper — get_duration, used to enforce the
@@ -36,8 +36,8 @@ Polygist/
 │                          # all scoped to session_id namespaces
 ├── qa.py                  # Bedrock call for Q&A tab — answer() takes a query + 
 │                          # retrieved context and returns a grounded response
-├── cleanup/                # Scheduled Pinecone namespace cleanup (cron job, TTL via
-│                          # created_at metadata)
+├── cleanup/                # Scheduled Pinecone namespace cleanup (cron job) 
+│                         
 ├── .github/                # GitHub Actions workflows (scheduled cleanup, UTC cron)
 ├── test_data/              # Sample files for local testing
 ├── requirements.txt        # Python deps

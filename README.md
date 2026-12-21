@@ -108,18 +108,24 @@ python -m evaluation.eval_summary
 ### Q&A (chunk size 2000, top_k 6)
 
 | Context precision | Context recall | Faithfulness | Answer relevancy |
-|---|---|---|---|
+|---|---|---|---| 
 | 0.70 | 0.99 | 1.00 | 0.81 |
 
 All 25 unrelated questions were refused. These scores measure retrieval and the answer prompt, without the guardrail.
 
 ### Summaries (4 files, 3 runs, gpt-4o-mini judge)
 
-| Prompt | Score | QA | Faithfulness |
-|---|---|---|---|
-| Baseline (used) | 0.62 | 0.56 | 0.97 |
-| Bullets | 0.61 | 0.51 | 0.99 |
-| Longer | 0.58 | 0.70 | 0.96 |
+QA-> How much source key information made into the summary 
+Faithfulness-> How many of the summary information are backed by source
+Conciseness-> How much the summary shrinks the source text without padding or fluff.
+
+
+| Prompt | Score | QA | Faithfulness |  Conciseness
+|---|---|---|---|---|
+| Baseline (used)| 0.62 | 0.56 | 0.97 | 0.68|
+| Bullets | 0.61 | 0.51 | 0.99 | 0.71|
+| Longer | 0.58 | 0.70 | 0.96 | 0.45 |
+
 
 The baseline had the best overall score. The longer prompt kept more key information but lost on conciseness. With only four files, small differences are not conclusive.
 

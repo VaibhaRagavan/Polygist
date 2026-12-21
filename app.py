@@ -58,7 +58,7 @@ def audio_video_summary(file_path,ext,duration,session_id):
         return "Upload Video within 30mins duration"
 
 with tab1:
-    prompt = st.chat_input("Ask for the Summary", accept_file=True, file_type=["pdf", "jpeg", "png", "jpg", "mp3", "mp4"])
+    prompt = st.chat_input("Ask for the Summary", accept_file=True, file_type=["pdf", "jpeg", "png", "jpg", "mp3", "mp4","mpeg"])
 
     if prompt and prompt.files: 
         file = prompt.files[0]
@@ -171,8 +171,6 @@ def result_qa(query, file, session_id):
         st.session_state["qa_processed"] = True
 
     if query and st.session_state.get("qa_processed"):
-        if not query:
-            return "Please enter a question."
         embed_query = pc_store.Embedding(query)
         retrived_data = pc_store.retrive(embed_query, session_id)
         result = qa.answer(query, retrived_data)
@@ -197,5 +195,7 @@ with tab2:
                 result = result_qa(query, file, st.session_state.session_id)
             if result:
                 st.write(result)
+            elif not query:
+                st.write("PDF uploaded.please type your question")
         elif query and not st.session_state.get("qa_processed"):
             st.write("Please attach a pdf along with the your question first")

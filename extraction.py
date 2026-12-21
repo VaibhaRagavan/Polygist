@@ -4,6 +4,19 @@ import pdfplumber
 from langsmith import traceable
 
 bedrock=boto3.client('bedrock-runtime', region_name='us-east-1')
+DEFAULT_PROMPT = """Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with "This text discusses..." or "Summary:").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:"""
+
 #Image extraction 
 @traceable
 
@@ -47,23 +60,11 @@ def pdf_extraction(pdf_file):
 
 #Summary 
 @traceable
-def generate_summary(data:str,media_type:str):
+def generate_summary(data:str,media_type:str,template:str=DEFAULT_PROMPT):
     model_id="us.amazon.nova-2-lite-v1:0"
-    if media_type == "video":
-        prompt=f"""
-        content:{data}
-                Instructions:
-                Detect whether this transcript is from a:
-                   1) Meeting-Summarize this meeting transcript into concise bullet points highlighting action items, decisions, and next steps.
-                   2) Hospital review-Summarize the patient’s feedback into a structured review highlighting positives, complaints, and suggestions.
-                   3) Online class-Summarize this lecture into short notes, highlighting main concepts, examples, and key takeaways.
-                   4) Other-summarize the content 
-                 - Do not add extra information.
-                Output format:
-                    Only return the summary, do not include reasoning or instruction"""
-    else:
-        prompt=f"Generate the summary for the following text: {data} within 15 sentences"
-     
+    n=max(3,min(8,len(data.split())//50))
+    prompt=template.format(n=n,data=data)
+    
     message=[{
         "role":"user",
         "content":[{"text":prompt}]

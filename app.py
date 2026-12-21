@@ -5,6 +5,8 @@ from urllib.parse import urlparse
 import os,yt_dlp
 from langsmith import traceable
 from dotenv import load_dotenv
+from guardrails import guardrail
+
 load_dotenv()
 os.environ["LANGSMITH_API_KEY"] = os.getenv("LANGSMITH_API_KEY") or st.secrets["LANGSMITH_API_KEY"]
 os.environ["LANGSMITH_TRACING"] = "true"
@@ -19,7 +21,7 @@ st.info(
     "  POLYGIST \n\n"
     "📄 Summary tab: PDF, image, audio, or video.\n\n "
     "🎙️ Audio/video limited to 30 minutes — longer files will be rejected.\n\n "
-    " Copy an Paste the url of image or video to get the summary\n\n"
+    " Copy an Paste the url of image or video to get the summary(locally)\n\n"
     "❓ Q&A tab: PDF only, one PDF per session — refresh the page to start a new PDF or session.\n\n"
     "Chat and summary results are not saved between refreshes."
 )
@@ -56,7 +58,7 @@ def audio_video_summary(file_path,ext,duration,session_id):
         return "Upload Video within 30mins duration"
 
 with tab1:
-    prompt = st.chat_input("Ask for the Summary", accept_file=True, file_type=["pdf", "jpeg", "png", "jpg", "mp3", "mp4", "mpeg"])
+    prompt = st.chat_input("Ask for the Summary", accept_file=True, file_type=["pdf", "jpeg", "png", "jpg", "mp3", "mp4"])
 
     if prompt and prompt.files: 
         file = prompt.files[0]
@@ -70,10 +72,12 @@ with tab1:
                 image_format=file.type.split("/")[-1]
                 st.session_state["summary_result"] = image_summary(image_bytes,image_format)
 
-        elif file.type in ("audio/mp3", "audio/mpeg", "video/mp4"):
+        elif file.type in ("audio/mp3","audio/mpeg", "video/mp4"):
             tmp_path=None
             try:
                 ext=file.type.split("/")[-1]
+                if ext=="mpeg":
+                    ext="mp3"
                 with tempfile.NamedTemporaryFile(delete=False,suffix=f".{ext}")as tmp:
                     tmp.write(file.read())
                     tmp_path=tmp.name
@@ -134,14 +138,17 @@ with tab1:
                         if tmp_path and os.path.exists(tmp_path):
                             os.remove(tmp_path)
 
-                elif ext in ("mp3", "mp4", "mpeg"):
+                elif ext in ("mp3", "mp4"):
+                    if ext == "mpeg":
+                        ext = "mp3"
                     tmp_path = None
                     try:
                         with tempfile.NamedTemporaryFile(delete=False, suffix=f".{ext}") as tmp:
                             tmp.write(data)
                             tmp_path = tmp.name
+                        duration=validation.get_duration(tmp_path)
                         with st.spinner("Processing..."):
-                            st.session_state["summary_result"] = audio_video_summary(tmp_path, st.session_state.session_id)
+                            st.session_state["summary_result"] = audio_video_summary(tmp_path,ext,duration, st.session_state.session_id)
                     finally:
                         if tmp_path and os.path.exists(tmp_path):
                             os.remove(tmp_path)
@@ -164,10 +171,18 @@ def result_qa(query, file, session_id):
         st.session_state["qa_processed"] = True
 
     if query and st.session_state.get("qa_processed"):
+        if not query:
+            return "Please enter a question."
         embed_query = pc_store.Embedding(query)
         retrived_data = pc_store.retrive(embed_query, session_id)
         result = qa.answer(query, retrived_data)
-        return result
+        if "enough information" in result.lower():
+            return result
+        passed,scores=guardrail.check(query,retrived_data,result)
+        print(scores)
+        if passed:
+            return result
+        return "I couldn't find a reliable answer to that in the document."
     return None
 
 with tab2:

@@ -1,0 +1,799 @@
+prompt,run,file,score,faithfulness,conciseness,qa,template,summary
+baseline,0,medical_report.mp4,0.5705927384077202,1.0,0.5161854768153981,0.6250000000000423,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The husband was told his 40-something-year-old wife had weeks to live due to leptomeningeal metastasis, cancer spread to the brain and spinal cord lining originating from her lungs despite never smoking. The physician found the situation particularly difficult, highlighting the unpredictability of medical outcomes even for people who take care of themselves. The physician empathized with the husband, imagining the impact of such news on his own family. This experience increased the physician's appreciation for everyday moments with his own family."
+baseline,0,news_recap.mp4,0.5974915358572112,0.8888888888888888,0.47276084949215147,0.7222222222222708,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The NCB will question Ananyapandi for the third time at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian. Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, while Home Minister Ahmad Shah visits Jammu and Kashmir to tribute soldiers and address a rally in Srinagar. Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring, and Rajni Khan will receive the Dada Saib Falke Award in Delhi."
+baseline,0,story.pdf,0.7654411764705908,0.9166666666666666,0.8308823529411764,0.7000000000000053,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","In “A Very Short Story,” Ernest Hemingway describes a couple, him and Luz, in Padua. Luz worked night duty at a hospital for three months, assisting in his care after an operation. They wanted to marry but lacked time for formalities and documents. After the armistice, he planned to go home to find a job so they could marry in New York. On the train to Milan, they quarreled, and he left feeling unwell. Luz stayed in Pordonone, opened a hospital, and became involved with a major, ending their relationship. He later contracted gonorrhea in Chicago."
+baseline,0,Transformer.pdf,0.6765608724472082,1.0,0.9685063602790316,0.3846153846153848,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The paper proposes the Transformer, a new network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating recurrence and convolution. Experiments on English-to-German and English-to-French machine translation tasks show the Transformer model to be superior in quality while being more parallelizable and requiring significantly less training time. The model achieves a BLEU score of 28.4 on the WMT 2014 English-to-German task and 41.0 on the WMT 2014 English-to-French task after training for 3.5 days on eight GPUs. The Transformer uses stacked self-attention and point-wise, fully connected layers in both the encoder and decoder. It employs multi-head attention, positional encodings using sine and cosine functions, and residual connections with layer normalization. The model shows improved performance and efficiency compared to previous recurrent and convolutional models."
+baseline,1,medical_report.mp4,0.5863407699037818,1.0,0.5476815398075241,0.6250000000000395,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The husband was informed his 40-something-year-old wife had weeks to live due to leptomeningeal metastasis, cancer spread to the brain and spinal cord lining originating from her lungs despite never smoking. This diagnosis was particularly difficult as she had taken care of herself yet still faced a terminal illness. The physician related to the husband’s distress, imagining the impact of such news on his own family. This experience increased the physician's appreciation for everyday moments with his own family."
+baseline,1,news_recap.mp4,0.5928747306863897,0.8888888888888888,0.46352723915050786,0.7222222222222716,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The NCB will question Ananyapandi for the third time at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian. Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, while Home Minister Ahmad Shah visits Jammu and Kashmir to tribute soldiers and address a rally in Srinagar. Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring, and Superstar Rajni Khan will receive the Dada Saib Falke Award in Delhi."
+baseline,1,story.pdf,0.6780637254901998,1.0,0.7561274509803921,0.6000000000000074,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","In Padua, a man recuperates on the hospital roof with Luz, who remained his night duty nurse for three months. They developed strong feelings, wanting to marry despite lacking time for banns and birth certificates. Luz sent him fifteen letters during the war, which he received after the armistice, expressing her love and longing. After the armistice, he agreed to go home to find a job so they could marry, while Luz stayed in Pordonone to open a hospital. During their farewell in Milan, they quarrelled because Luz refused to go home immediately. In Pordonone, Luz began a relationship with a battalion major, later writing to end their “boy and girl affair,” hoping to marry him in the spring. The major never married her, and the man later contracted gonorrhea from a sales girl in Chicago."
+baseline,1,Transformer.pdf,0.5862193954315416,1.0,0.972438790863083,0.20000000000000007,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The paper proposes the Transformer, a new neural network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating recurrence and convolution. The Transformer uses stacked self-attention and point-wise, fully connected layers in both its encoder and decoder. Experiments on WMT 2014 English-to-German and English-to-French translation tasks show the Transformer model achieves superior quality with significantly less training time compared to previous models. The big Transformer model achieves a BLEU score of 28.4 on English-to-German and 41.0 on English-to-French, outperforming all previously reported models and ensembles. The model allows for more parallelization and reaches state-of-the-art translation quality after training for only 12 hours on eight GPUs."
+baseline,2,medical_report.mp4,0.5653433945756997,1.0,0.5056867891513561,0.6250000000000433,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The husband was told his 40-something-year-old wife had weeks to live due to leptomeningeal metastasis, cancer spread to the brain and spinal cord lining originating from her lungs despite never smoking. The physician found the situation particularly difficult, highlighting the unpredictability of medical outcomes even for people who take care of themselves. The physician empathized with the husband, imagining the emotional impact of losing a spouse prematurely. This experience increased the physician's appreciation for everyday moments with their own family."
+baseline,2,news_recap.mp4,0.5893216012166883,0.8888888888888888,0.47276084949215147,0.7058823529412251,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The NCB will question Ananyapandi for the third time at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian. Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, while Home Minister Ahmad Shah visits Jammu and Kashmir to tribute soldiers and address a rally in Srinagar. Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring, and Rajni Khan will receive the Dada Saib Falke Award in Delhi."
+baseline,2,story.pdf,0.6851102941176506,1.0,0.7702205882352942,0.600000000000007,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","In Padua, a man recovers on the roof overlooking the town with Luz, who stayed on night duty for three months and assisted in his care. They wanted to marry but lacked time for banns and birth certificates. Luz wrote many letters he received only after the armistice, expressing her love and longing. After the armistice, he agreed to go home to find a job so they could marry, while Luz stayed to open a hospital in Pordonone. During their farewell in Milan, they quarreled about her reluctance to come home immediately. In Pordonone, Luz became involved with a battalion major, wrote to end their relationship, and expected to marry him in the spring, but he never proposed. Shortly after, the man contracted gonorrhea from a sales girl in Chicago."
+baseline,2,Transformer.pdf,0.5829366707700726,1.0,0.965873341540145,0.20000000000000018,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The paper introduces the Transformer, a new network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating recurrence and convolutions. Experiments on WMT 2014 English-to-German and English-to-French translation tasks show the Transformer to be superior in quality and more parallelizable, requiring significantly less training time. The model achieves a BLEU score of 28.4 on English-to-German and 41.0 on English-to-French, outperforming previous state-of-the-art models including ensembles. The architecture uses stacked self-attention and point-wise, fully connected layers in both the encoder and decoder, with residual connections and layer normalization. Multi-head attention allows the model to jointly attend to information from different representation subspaces. Positional encodings, added to the input embeddings, provide information about token order. Training used the Adam optimizer with a learning rate schedule and dropout regularization."
+coverage,0,medical_report.mp4,0.6544181977253001,1.0,0.642169728783902,0.6666666666666982,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The husband was informed his wife, in her 40s, had weeks to live due to lepto meningeal metastasis from lung cancer, despite never smoking. The condition involves cancer spreading to the brain and spinal cord lining. This experience highlighted the unpredictability of medical outcomes, even for those who take care of themselves. The physician gained deeper appreciation for everyday moments with his family."
+coverage,0,news_recap.mp4,0.5521698984303123,0.9,0.43767313019390586,0.6666666666667187,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The Narcotics Control Bureau will question Ananyapandi for the third time at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian. Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, while Home Minister Ahmad Shah visits Jammu and Kashmir for the third day to tribute soldiers and address a rally in Srinagar. Pakistan defeats India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring, and Rajni Khan will receive the Dada Saib Falke Award in Delhi."
+coverage,0,story.pdf,0.6430759803921602,1.0,0.7861519607843137,0.5000000000000067,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","In “A Very Short Story,” Ernest Hemingway depicts a brief wartime romance between a soldier and Luz in Padua. Luz served as a nurse, assisting with the soldier’s care and preparing him for surgery. They felt married but lacked formalities due to time and documentation constraints. After the armistice, the soldier returned to America to find work before marrying Luz in New York. During his absence, Luz opened a hospital in Pordonone and began an affair with a battalion major, ending their engagement. She wrote to explain their relationship was just a “boy and girl affair,” but the soldier never received her letter. Shortly after, the soldier contracted gonorrhea from a salesgirl in Chicago."
+coverage,0,Transformer.pdf,0.5858945424702504,1.0,0.9717890849405006,0.20000000000000018,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The paper proposes the Transformer, a new sequence transduction model based entirely on attention mechanisms, dispensing with recurrence and convolutions. The Transformer uses multi-head self-attention and point-wise, fully connected layers in both the encoder and decoder. Experiments on WMT 2014 English-to-German and English-to-French translation tasks show the Transformer to be superior in quality while being more parallelizable and requiring significantly less time to train. The model achieves a BLEU score of 28.4 on English-to-German and 41.0 on English-to-French, outperforming previous state-of-the-art models including ensembles. The Transformer allows for significantly more parallelization and can reach state-of-the-art translation quality after being trained for as little as twelve hours on eight P100 GPUs."
+coverage,1,medical_report.mp4,0.7228346456693069,1.0,0.6456692913385826,0.8000000000000311,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The husband was informed his wife, in her 40s, had weeks to live due to lepto meningeal metastasis from lung cancer, despite never smoking. The condition involves cancer spreading to the brain and spinal cord lining. This experience highlighted the unpredictability of medical outcomes, even for those who take care of themselves. The physician gained deeper appreciation for everyday moments with family."
+coverage,1,news_recap.mp4,0.519313634964631,0.75,0.4275161588180979,0.6111111111111641,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The Narcotics Control Bureau will question Ananyapandi for the third time at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian; Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, while Delhi Chief Minister Kejriwal is claimed to be plotting an attack during his Ayodhya visit ahead of Uttar Pradesh polls; Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring, and Superstar Rajni Khan will receive the Dada Saib Falke Award in Delhi."
+coverage,1,story.pdf,0.5782169117647096,1.0,0.7564338235294118,0.40000000000000735,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","In a hot evening in Padua, a wounded man recovers on the roof overlooking the town with Luz, a nurse, nearby. Luz stayed on night duty for three months, assisting with his care and operations, and they developed strong feelings for each other. They wanted to marry but lacked time for banns and birth certificates. After the armistice, he returned to America to find a job so they could marry, while Luz stayed in Pordonone to open a hospital. During his absence, Luz, feeling lonely, had an affair with a major from an arditi battalion and later wrote to end their relationship, calling it a “boy and girl affair.” The major never married her, and she sent him a letter about this which she received no reply to. Shortly after, the protagonist contracted gonorrhea from a sales girl in Chicago."
+coverage,1,Transformer.pdf,0.635706469703187,1.0,0.971412939406374,0.30000000000000004,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The paper proposes the Transformer, a new network architecture based solely on attention mechanisms, dispensing with recurrence and convolutions. Experiments on WMT 2014 English-to-German and English-to-French translation tasks show the Transformer to be superior in quality while being more parallelizable and requiring significantly less training time. The model achieves a BLEU score of 28.4 on English-to-German and 41.0 on English-to-French, outperforming previous state-of-the-art models including ensembles. The Transformer uses multi-head self-attention and positional encodings with sine and cosine functions. Training was performed using the Adam optimizer with learning rate warmup and dropout regularization. The model shows faster training times and better performance compared to recurrent and convolutional architectures."
+coverage,2,medical_report.mp4,0.5866141732283681,1.0,0.5065616797900263,0.6666666666667098,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The husband was informed his 40-something-year-old wife had weeks to live due to lepto meningeal metastasis, cancer spread to the brain and spinal cord lining originating from her lungs despite never smoking. This case highlights the unpredictability of medicine where even health-conscious individuals face severe illnesses. The physician, also a husband, found the situation emotionally challenging, emphasizing the importance of cherishing everyday moments with loved ones. Such cases increase the physician's appreciation for ordinary days with his own family."
+coverage,2,news_recap.mp4,0.5369344413666017,0.7777777777777778,0.407202216066482,0.6666666666667215,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The Narcotics Control Bureau will question Ananyapandi for the third time at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian; Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, while Home Minister Ahmad Shah concludes his three-day Jammu and Kashmir visit by tributeing soldiers in Pulwama and addressing a rally in Srinagar; Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring, and Superstar Rajni Khan will receive the Dada Saib Falke Award in Delhi."
+coverage,2,story.pdf,0.6311274509803958,1.0,0.7622549019607843,0.5000000000000073,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","In a hot evening in Padua, a man recovers on the roof overlooking the town with Luz, who stayed on night duty for three months and assisted him during his medical treatment. They felt married but lacked time and documents for an official wedding. After the armistice, he planned to go home to get a job so they could marry, while Luz stayed to open a hospital in Pordonone. During their farewell in Milan, they quarrelled because Luz refused to go home immediately. In Pordonone, Luz, feeling lonely, had an affair with a major from a local battalion and later wrote to end their relationship, calling it a “boy and girl affair.” The major never married her, and she received no response to her letter. Shortly after, the man contracted gonorrhea from a sales girl in Chicago."
+coverage,2,Transformer.pdf,0.5860142251401997,1.0,0.9720284502803994,0.20000000000000007,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Cover every section or topic in the source, not only the opening ones.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The paper proposes the Transformer, a new neural network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating recurrence and convolution. Experiments on English-to-German and English-to-French machine translation tasks show the Transformer model achieves superior quality with significantly less training time and parallelization compared to recurrent and convolutional models. Specifically, the model attains a BLEU score of 28.4 on English-to-German and 41.0 on English-to-French, outperforming previous state-of-the-art models including ensembles. The Transformer uses multi-head self-attention, positional encodings, and residual connections. Training on WMT 2014 datasets with Adam optimizer and dropout achieves state-of-the-art results with lower computational costs."
+entities,0,medical_report.mp4,0.5756780402449919,1.0,0.48468941382327213,0.6666666666667117,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The husband was informed his 40-something-year-old wife had weeks left to live due to lepto meningeal metastasis, cancer spread to the brain and spinal cord lining originating from her lungs despite never smoking. The physician found this particularly difficult, as the patient did everything right yet still faced a terminal illness. The physician, as a husband, empathized with the patient's husband and reflected on appreciating everyday moments with his own family. Such cases increase the physician's appreciation for ordinary days, recognizing their precious value to other families."
+entities,0,news_recap.mp4,0.4577562326870076,0.75,0.41551246537396125,0.500000000000054,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The Narcotics Control Bureau will question Ananyapandi for the third time at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian. Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, while Delhi Chief Minister Kejriwal is claimed to be plotting an attack during his visit to Ayodhya ahead of Uttar Pradesh polls. Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring, and Superstar Rajni Khan will be conferred with the Dada Saib Falke Award in Delhi."
+entities,0,story.pdf,0.5913909313725523,0.9090909090909091,0.782781862745098,0.4000000000000066,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","One hot evening in Padua, a patient and Luz went to the roof where searchlights appeared after dark. Luz stayed on night duty for three months, assisting with operations and taking temperatures for the patient. They wanted to marry but lacked time for banns and birth certificates. Luz wrote many letters which arrived after the armistice. After the armistice, he went home to get a job so they could marry, while Luz stayed to open a hospital in Pordonone. In Pordonone, Luz became involved with a major from an arditi battalion and wrote to end their relationship, calling it a “boy and girl affair.” The major never married her. Shortly after, the patient contracted gonorrhea from a sales girl in Chicago."
+entities,0,Transformer.pdf,0.6127239775680482,1.0,0.9754479551360963,0.2500000000000001,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The paper proposes the Transformer, a new sequence transduction model based solely on attention mechanisms, dispensing with recurrence and convolutions. Experiments on WMT 2014 English-to-German and English-to-French translation tasks show the Transformer to be superior in quality while being more parallelizable and requiring significantly less time to train. The model achieves a BLEU score of 28.4 on English-to-German and 41.0 on English-to-French, outperforming existing models including ensembles. The Transformer uses multi-head self-attention and positional encodings with sine and cosine functions. Training was done on 8 P100 GPUs, with the big model trained for 3.5 days achieving state-of-the-art results."
+entities,1,medical_report.mp4,0.6456692913385991,1.0,0.6246719160104988,0.6666666666666994,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The husband was informed his 40-something-year-old wife had weeks to live due to leptomeningeal metastasis, a cancer spread to the brain and spinal cord lining. The cancer originated from her lungs despite her never smoking. This situation highlights the unpredictability of medical outcomes, even for those who take care of themselves. The experience increased the narrator's appreciation for everyday moments with their family."
+entities,1,news_recap.mp4,0.4855340104647854,0.75,0.41551246537396125,0.5555555555556095,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The Narcotics Control Bureau will question Ananyapandi for the third time at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian. Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, while Delhi Chief Minister Kejriwal is claimed to be plotting an attack during his visit to Ayodhya ahead of Uttar Pradesh polls. Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring, and Superstar Rajni Khan will be conferred with the Dada Saib Falke Award in Delhi."
+entities,1,story.pdf,0.7030330882352971,0.9333333333333333,0.8060661764705882,0.600000000000006,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","Ernest Hemingway wrote ""A Very Short Story"" set in Padua. Luz worked night duty for three months at a hospital, preparing patients for operations and taking temperatures. The protagonist and Luz wanted to marry but lacked time for banns and birth certificates. After the armistice, he went to America for a job to marry Luz later in New York. On the train to Milan, they quarrelled because Luz refused to go home immediately. Luz stayed in Pordonone, opened a hospital, and began a relationship with a major, writing to end their affair. The major never married her, and the protagonist later contracted gonorrhea from another woman."
+entities,1,Transformer.pdf,0.5837573519354398,1.0,0.9675147038708795,0.20000000000000007,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The paper introduces the Transformer, a new network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating recurrence and convolutions. Experiments on WMT 2014 English-to-German and English-to-French translation tasks show the Transformer to be superior in quality while being more parallelizable and requiring significantly less training time. The model achieves a BLEU score of 28.4 on English-to-German and 41.0 on English-to-French, outperforming previous state-of-the-art models including ensembles. The Transformer uses stacked self-attention and point-wise, fully connected layers in both the encoder and decoder, with multi-head attention allowing the model to attend to different representation subspaces. Positional encodings are added to provide information about token order. Training was performed on the WMT 2014 datasets using the Adam optimizer with learning rate warmup and residual dropout."
+entities,2,medical_report.mp4,0.5740923009624006,1.0,0.5231846019247595,0.6250000000000417,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The husband was informed his 40-something-year-old wife had weeks left to live due to leptomeningeal metastasis, cancer spread to the brain and spinal cord lining originating from her lungs despite never smoking. This case highlighted the unpredictability of medicine where even individuals who take care of themselves can face severe health crises. The physician related to the husband’s plight as he imagined the impact of such news on his own family. The experience increased the physician's appreciation for everyday moments with his family."
+entities,2,news_recap.mp4,0.46237303785782896,0.75,0.42474607571560485,0.5000000000000531,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The Narcotics Control Bureau will question Ananyapandi for the third time at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian. Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, while Delhi Chief Minister Kejriwal is claimed to be plotting an attack during his visit to Ayodhya ahead of Uttar Pradesh polls. Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring, and Superstar Rajni Khan will receive the Dada Saib Falke Award in Delhi."
+entities,2,story.pdf,0.734037990196082,1.0,0.7680759803921569,0.7000000000000071,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","One hot evening in Padua, a patient and Luz went to the roof where searchlights appeared after dark. Luz stayed on night duty for three months, assisting with operations and supporting the patient. They wanted to marry but lacked time for banns and birth certificates. After the armistice, he went to America for a job to marry Luz later in New York. On the train from Padua to Milan, they quarrelled because Luz would not come home immediately. Luz returned to Pordonone to open a hospital where she became involved with a battalion major. She wrote to end their relationship, calling it a “boy and girl affair,” and expected to marry the major in spring, but he never proposed. Shortly after, the patient contracted gonorrhea from a sales girl in Chicago."
+entities,2,Transformer.pdf,0.5855525919846807,1.0,0.9711051839693612,0.20000000000000018,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Keep names, organisations, dates and figures exactly as written in the source.
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","The paper introduces the Transformer, a new network architecture based solely on attention mechanisms, dispensing with recurrence and convolutions. Experiments on WMT 2014 English-to-German and English-to-French translation tasks show the Transformer to be superior in quality while being more parallelizable and requiring significantly less time to train. The model achieves a BLEU score of 28.4 on English-to-German and 41.0 on English-to-French, outperforming previous state-of-the-art models including ensembles. The Transformer uses multi-head self-attention and positional encodings with sine and cosine functions. Training was performed on WMT 2014 datasets using the Adam optimizer with learning rate warmup and residual dropout. The model shows better performance and lower training costs compared to recurrent and convolutional models."
+longer,0,medical_report.mp4,0.6504811898512992,1.0,0.30096237970253714,1.0000000000000613,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","The husband was informed his wife, in her 40s, had only weeks to live. She experienced unusual headaches leading to a diagnosis of leptomeningeal metastasis, cancer spreading to the brain and spinal cord lining. The cancer originated from her lungs despite her never smoking. This case exemplifies challenges in medicine where individuals who take care of themselves still face severe illnesses. The physician related to the husband’s distress, imagining similar news about his own wife. Such cases increase personal appreciation for everyday moments, like dining with family or playing with children. The physician recognizes ordinary days are precious, especially for families facing terminal illness. This experience underscores the unpredictability of life and the importance of cherishing time."
+longer,0,news_recap.mp4,0.4532163742690512,0.8,0.01754385964912286,0.8888888888889795,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","Ananyapandi will be questioned for the third time by the NCB at 11 a.m. regarding the Cruz drug bust case. Investigators will examine an alleged WhatsApp chat involving Ananyapandi and Arian about weed. Prime Minister Modi will launch a pan-India health infrastructure scheme worth ₹64,180 crore in Varanasi, focusing on Uttar Pradesh and Megha Vikas. The launch occurs ahead of the Uttar Pradesh polls. Delhi Chief Minister Kejriwal is in Ayodhya and will perform a puja at the Saraya River. Claims suggest an alleged plot to attack Kejriwal during his visit. Home Minister Ahmad Shah is on the third day of his visit to Jammu and Kashmir. He will pay tribute to soldiers killed in Pulwama and address a public rally in Srinagar. Superstar Rajni Khan will receive the Dada Saib Falke Award today in Delhi for contributions to cinema. Thalear will also be awarded for significant contributions to cinema. In cricket, Pakistan defeated India by 10 wickets in their first-ever World Cup match win against India, with Babar Rizwan and Shaheen starring in the victory."
+longer,0,story.pdf,0.7514093137254948,1.0,0.7028186274509804,0.8000000000000091,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","One hot evening in Padua, a man was taken to the roof where he saw chimney swifts and searchlights. Luz, a nurse, stayed on night duty for three months and assisted in his operations, sharing a joke about enemas. After surgery, he used crutches and took temperatures so Luz could rest. They wanted to marry but lacked time for banns and birth certificates. Luz wrote him many letters that he received only after the armistice, expressing her love and longing. Post-armistice, they agreed he would go home to find a job and marry, with Luz promising to wait until he could come to New York. During their farewell in Milan, they quarreled and kissed goodbye. He traveled to America from Genoa, while Luz returned to Pordonone to open a hospital. There, she became involved with a battalion major, wrote to end their “boy and girl affair,” and expected to marry him in spring, but he never proposed. Shortly after, the man contracted gonorrhea from a sales girl in Chicago."
+longer,0,Transformer.pdf,0.6013370263985776,1.0,0.952674052797155,0.2500000000000001,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","The paper proposes the Transformer, a new neural network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating recurrence and convolutions. The Transformer uses stacked self-attention and point-wise, fully connected layers in both its encoder and decoder. The encoder consists of six layers, each with two sub-layers: a multi-head self-attention mechanism and a position-wise feed-forward network, using residual connections and layer normalization. The decoder also has six layers and includes an additional sub-layer performing multi-head attention over the encoder output. The model uses scaled dot-product attention and multi-head attention, allowing it to attend to different representation subspaces. The Transformer employs positional encodings using sine and cosine functions to provide sequence order information. Experiments on WMT 2014 English-to-German and English-to-French translation tasks show the Transformer outperforms previous models, achieving a BLEU score of 28.4 on English-to-German and 41.0 on English-to-French, with significantly less training time. The model uses the Adam optimizer, label smoothing, and dropout for regularization. Variations of the model demonstrate the importance of multi-head attention and model size, while using learned positional embeddings yields similar results to sinusoidal encodings."
+longer,1,medical_report.mp4,0.4917432195975893,1.0,0.10848643919510059,0.875000000000078,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","The wife, in her 40s, was diagnosed with leptomeningeal metastasis, a severe condition where cancer spreads to the brain and spinal cord lining. Her husband reacted strongly upon hearing the diagnosis, falling back in his chair. The cancer originated from her lungs, despite her never having smoked. The physician found this case particularly difficult, as the patient had taken care of herself yet still faced a life-threatening illness. The husband’s emotional reaction deeply affected the physician, who is also a husband. The physician cannot imagine being told that his spouse has only weeks to live. This experience made the physician more appreciative of everyday moments with his family. He now values simple activities, such as dining with his wife or playing with his children, even when exhausted from work. The physician recognizes that these ordinary days are precious and something other families might desperately desire. The case highlighted the unpredictability and harsh realities of medical practice."
+longer,1,news_recap.mp4,0.4532163742690512,0.8666666666666667,0.01754385964912286,0.8888888888889795,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","Ananyapandi will be questioned for the third time by the NCB at 11 a.m. regarding the Cruz drug bust case. Investigators will examine an alleged WhatsApp chat involving Ananyapandi and Arian about weed. Prime Minister Modi will launch a pan-India health infrastructure scheme worth ₹64,180 crore in Varanasi, focusing on Uttar Pradesh and Megha Vikas. The launch occurs ahead of the Uttar Pradesh polls. Delhi Chief Minister Kejriwal is in Ayodhya and will perform a puja at the Saraya River. Claims suggest an alleged plot to attack Kejriwal during his visit. Home Minister Ahmad Shah is on the third day of his visit to Jammu and Kashmir. He will pay tribute to soldiers killed in Pulwama and address a public rally in Srinagar. Superstar Rajni Khan will receive the Dada Saib Falke Award today in Delhi for contributions to cinema. Thalear will also be awarded for significant contributions to cinema. In cricket, Pakistan defeated India by 10 wickets in their first-ever World Cup match win against India, with Babar Rizwan and Shaheen starring in the victory."
+longer,1,story.pdf,0.7501838235294164,1.0,0.7003676470588236,0.8000000000000091,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","One hot evening in Padua, a man was taken to the roof where he saw chimney swifts and searchlights. Luz, a nurse, stayed on night duty for three months and prepared him for surgery, sharing a joke about an enema. After the surgery, he took temperatures for her when using crutches. They wanted to marry but lacked time for banns and birth certificates. Luz wrote him many letters that he received only after the armistice, expressing her love and longing. After the armistice, they agreed he would go home to get a job and then marry, with Luz waiting in New York. During their farewell in Milan, they quarreled. He traveled to America from Genoa, while Luz returned to Pordonone to open a hospital. In Pordonone, Luz became involved with a battalion major, wrote to end their relationship, and expected to marry him in the spring. The major never married her, and she received no response to her letter. Shortly after, the man contracted gonorrhea from a sales girl in Chicago."
+longer,1,Transformer.pdf,0.623635617562577,1.0,0.9472712351251539,0.30000000000000016,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","The paper proposes the Transformer, a new neural network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating recurrence and convolutions. The Transformer uses stacked self-attention and point-wise, fully connected layers in both its encoder and decoder. The encoder consists of six layers, each with a multi-head self-attention mechanism and a position-wise feed-forward network, using residual connections and layer normalization. The decoder also has six layers and includes an additional multi-head attention layer over the encoder output. The model uses scaled dot-product attention and multi-head attention, allowing it to attend to different representation subspaces. 
+
+The Transformer was trained on WMT 2014 English-to-German and English-to-French translation tasks. It achieved a BLEU score of 28.4 on English-to-German, outperforming previous models including ensembles, and a score of 41.0 on English-to-French, establishing a new single-model state-of-the-art. Training was significantly faster than previous models, taking only 3.5 days on eight GPUs for the big model. 
+
+Experiments showed that reducing the attention key size hurt model quality, and that larger models and dropout improved performance. The model used sinusoidal positional encodings, though learned positional embeddings produced similar results. The Transformer allows for greater parallelization and faster training compared to recurrent and convolutional models, making it superior for machine translation tasks."
+longer,2,medical_report.mp4,0.4078083989501721,1.0,0.06561679790026242,0.7500000000000818,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","The wife, in her 40s, was diagnosed with leptomeningeal metastasis, a severe condition where cancer spreads to the brain and spinal cord lining. Her husband reacted strongly upon hearing the diagnosis, falling back in his chair. The cancer originated in her lungs, despite her never having smoked. This case highlights the unpredictability of medical conditions, affecting even those who maintain healthy lifestyles. The physician found it particularly difficult due to the patient's age and lack of smoking history. The husband’s distress resonated with the physician, who is also a husband. The physician expressed difficulty imagining telling his own spouse such devastating news. This experience increased the physician's appreciation for everyday moments with his family. He emphasized the value of ordinary days, which some families would greatly desire. The case reinforced the physician's gratitude for simple activities like dining with his wife or playing with his children. Even on exhausting days, the physician now cherishes these moments more profoundly."
+longer,2,news_recap.mp4,0.4509079716836405,0.8666666666666667,0.012927054478301003,0.88888888888898,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","Ananyapandi will be questioned for the third time by the NCB at 11 a.m. regarding the Cruz drug bust case. Investigators will examine an alleged WhatsApp chat involving Ananyapandi and Arian about weed. Prime Minister Modi will launch a pan-India health infrastructure scheme worth ₹64,180 crore in Varanasi, focusing on Uttar Pradesh and Megha Vikas. The launch occurs ahead of the Uttar Pradesh polls. Delhi Chief Minister Kejriwal is visiting Ayodhya and will perform a puja at the Saraya River. There are claims that Kejriwal may face an attack during this visit. Home Minister Ahmad Shah is on his third day of a visit to Jammu and Kashmir. He will pay tribute to soldiers killed in Pulwama and address a public rally in Srinagar. Superstar Rajni Khan will receive the Dada Saib Falke Award today in Delhi for contributions to cinema. Thalear will also be awarded for significant contributions to cinema. In cricket, Pakistan defeated India by 10 wickets in their first-ever World Cup match win against India, with Babar Rizwan and Shaheen starring in the victory."
+longer,2,story.pdf,0.7204656862745153,1.0,0.6409313725490196,0.8000000000000111,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","One hot evening in Padua, a man was taken to the roof where he looked out over the town as searchlights appeared. Luz, a nurse who stayed on night duty for three months, prepared him for surgery and shared a joke with him. After the surgery, he took temperatures for her when using crutches. The patients liked Luz, and before returning to the front, the man and Luz prayed together in the Duomo, wanting to marry but lacking time for banns and birth certificates. Luz wrote him many letters that he only received after the armistice, expressing her love and longing for him. After the armistice, they agreed he should go home to get a job so they could marry, with Luz promising to wait until he could come to New York. During their farewell in Milan, they quarreled and kissed goodbye. The man traveled to America from Genoa, while Luz returned to Pordonone to open a hospital. In Pordonone, Luz became involved with a major from a battalion of arditi and later wrote the man that their relationship had only been a boy and girl affair. She never received a response to her letter about not marrying the major and later contracted gonorrhea from a sales girl in Chicago."
+longer,2,Transformer.pdf,0.5779783887293121,1.0,0.955956777458624,0.20000000000000018,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: about 12 sentences.
+
+Text:
+{data}
+
+Summary:","The paper proposes the Transformer, a new neural network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating recurrence and convolutions. The Transformer uses stacked self-attention and point-wise, fully connected layers in both its encoder and decoder. The encoder consists of six layers, each containing a multi-head self-attention mechanism and a position-wise feed-forward network, with residual connections and layer normalization. The decoder also has six layers and includes an additional multi-head attention layer over the encoder output. The model uses scaled dot-product attention and multi-head attention, allowing it to attend to different representation subspaces simultaneously. Positional encoding, using sine and cosine functions of different frequencies, is added to the input embeddings to provide sequence order information. Experiments on WMT 2014 English-to-German and English-to-French translation tasks show that the Transformer outperforms previous models, achieving state-of-the-art BLEU scores of 28.4 and 41.0, respectively, with significantly less training time. The model’s design allows for greater parallelization and efficient handling of long-range dependencies compared to recurrent and convolutional layers."
+bullets,0,medical_report.mp4,0.5950896762904827,1.0,0.5651793525809274,0.625000000000038,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- A 40-something-year-old wife was diagnosed with leptomeningeal metastasis, cancer spread to the lining surrounding the brain and spinal cord, originating from her lungs despite never smoking.
+- Her husband reacted strongly to the news that she had only weeks left to live.
+- The physician found this case particularly difficult as the patient did everything right yet still faced a terminal illness.
+- This experience made the physician more appreciative of everyday moments with his own family."
+bullets,0,news_recap.mp4,0.529270544783029,1.0,0.5918744228993537,0.4666666666667044,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- Ananyapandi will be questioned for the third time by the NCB at 11 a.m. regarding the Cruz drug bust case, focusing on an alleged WhatsApp chat about weed with Arian. - Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, ahead of Uttar Pradesh polls. - Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring."
+bullets,0,story.pdf,0.6716299019607883,1.0,0.7432598039215687,0.600000000000008,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- The story is set in Padua where a patient is taken to the roof at night.
+- Luz worked night duty for three months at the hospital, assisting with preparations for surgeries.
+- The patient and Luz wanted to marry but couldn’t due to lack of time for banns and birth certificates.
+- Luz wrote many letters to the patient which he received only after the armistice.
+- After the armistice, they agreed he should go home to get a job so they could marry, with Luz promising to wait until he could come to New York.
+- On the train from Padua to Milan, they quarreled because Luz refused to come home immediately.
+- Luz stayed in Pordonone, opened a hospital, and began a relationship with a major from a nearby battalion, later writing to end their previous relationship.
+- The patient later contracted gonorrhea from a sales girl in Chicago."
+bullets,0,Transformer.pdf,0.6157098270352273,1.0,0.9586923813431815,0.27272727272727304,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- The paper proposes the Transformer, a new network architecture based solely on attention mechanisms, dispensing with recurrence and convolutions.
+- The Transformer model achieves superior quality in machine translation tasks while being more parallelizable and requiring significantly less training time.
+- The model achieves a BLEU score of 28.4 on the WMT 2014 English-to-German translation task and 41.0 on the WMT 2014 English-to-French translation task.
+- The Transformer uses multi-head self-attention and positional encodings to capture dependencies without regard to their distance in the input or output sequences.
+- The model employs scaled dot-product attention and multi-head attention mechanisms to allow for parallelization and improved performance.
+- The Transformer uses residual connections and layer normalization around each sub-layer in the encoder and decoder stacks.
+- The model was trained on the WMT 2014 English-German and English-French datasets using the Adam optimizer and various regularization techniques.
+- Experiments showed that the Transformer outperforms previous state-of-the-art models, including ensembles, in both translation tasks while requiring less training cost."
+bullets,1,medical_report.mp4,0.6347331583552229,0.8571428571428571,0.6027996500437445,0.6666666666667014,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- A husband was informed his wife, in her 40s, had only weeks to live due to lepto meningeal metastasis, a cancer spread to the brain and spinal cord lining.
+- The cancer originated from her lungs, despite her never smoking.
+- The physician found this case challenging, highlighting that even people who take care of themselves can suffer severe health issues.
+- The experience increased the physician's appreciation for everyday moments with his family."
+bullets,1,news_recap.mp4,0.5075407817790287,1.0,0.5706371191135734,0.44444444444448405,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- Ananyapandi will be questioned for the third time by the NCB at 11 a.m. regarding the Cruz drug bust case, with a focus on an alleged WhatsApp chat about weed with Arian. - Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, ahead of the Uttar Pradesh polls. - Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring in the victory."
+bullets,1,story.pdf,0.6748468137254939,1.0,0.7496936274509804,0.6000000000000074,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- The story is set in Padua where a patient is taken to the roof at night.
+- Luz worked night duty for three months at the hospital, assisting with preparations for surgeries.
+- The patient and Luz wanted to marry but couldn’t due to lack of time for banns and birth certificates.
+- Luz wrote many letters to the patient which he received only after the armistice.
+- After the armistice, they agreed he would go home to get a job so they could marry, with Luz promising to wait until he could come to New York.
+- On the train from Padua to Milan, they quarreled because Luz refused to go home immediately.
+- Luz stayed in Pordonone, opened a hospital, and began a relationship with a major from a local battalion.
+- The major never married Luz, and the patient later contracted gonorrhea from an encounter in Chicago."
+bullets,1,Transformer.pdf,0.5930894437254717,1.0,0.9554096566817125,0.23076923076923084,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- The paper introduces the Transformer, a new network architecture based solely on attention mechanisms, dispensing with recurrence and convolutions.
+- Experiments on machine translation tasks show the Transformer models to be superior in quality while being more parallelizable and requiring significantly less time to train.
+- The Transformer achieves a BLEU score of 28.4 on the WMT 2014 English-to-German translation task and 41.0 on the WMT 2014 English-to-French translation task.
+- The model uses stacked self-attention and point-wise, fully connected layers for both the encoder and decoder.
+- The encoder is composed of a stack of 6 identical layers, each with two sub-layers: a multi-head self-attention mechanism and a position-wise fully connected feed-forward network.
+- The decoder also has 6 layers, with an additional sub-layer performing multi-head attention over the encoder output, and uses masking to prevent positions from attending to subsequent positions.
+- The model employs scaled dot-product attention and multi-head attention, allowing it to jointly attend to information from different representation subspaces.
+- Positional encodings, using sine and cosine functions of different frequencies, are added to the input embeddings to provide information about the sequence order."
+bullets,2,medical_report.mp4,0.6365266841644981,1.0,0.5730533683289589,0.7000000000000373,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- A 40-something-year-old wife was diagnosed with leptomeningeal metastasis, cancer spread to the lining surrounding the brain and spinal cord, originating from her lungs despite never smoking.
+- Her husband reacted strongly to the news she had only weeks left to live.
+- The physician found this case particularly difficult as the patient did everything right yet still faced a terminal illness.
+- This experience made the physician more appreciative of everyday moments with his family."
+bullets,2,news_recap.mp4,0.5353185595568065,1.0,0.5706371191135734,0.5000000000000396,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- Ananyapandi will be questioned for the third time by the NCB at 11 a.m. regarding the Cruz drug bust case, with a focus on an alleged WhatsApp chat about weed with Arian. - Prime Minister Modi will launch a ₹64,180 crore pan-India health infrastructure scheme in Varanasi and push for Megha Vikas, ahead of the Uttar Pradesh polls. - Pakistan defeated India by 10 wickets in their first-ever World Cup match, with Babar Rizwan and Shaheen starring in the victory."
+bullets,2,story.pdf,0.6606004901960827,1.0,0.7212009803921569,0.6000000000000085,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- The story is set in Padua where a patient is taken to the roof at night.
+- Luz worked night duty for three months at the hospital, assisting with operations and tasks to care for the patient.
+- The patient and Luz wanted to marry but couldn’t due to lack of time for banns and birth certificates.
+- Luz wrote many letters to the patient which he received only after the armistice.
+- After the armistice, they agreed he would go home to get a job so they could marry, with Luz promising to wait until he could come to New York.
+- On the train from Padua to Milan, they quarrelled because Luz refused to go home immediately.
+- Luz stayed in Pordonone, opened a hospital, and began a relationship with a major from a battalion there; she later wrote that their relationship was just a “boy and girl affair.”
+- The major never married Luz, and the patient later contracted gonorrhea from a sales girl in Chicago."
+bullets,2,Transformer.pdf,0.6820817945561484,1.0,0.9641635891122965,0.40000000000000024,"Summarize the following text into a dense, factual overview.
+
+Rules:
+- Capture all key facts, specific names, numbers, decisions, and main arguments from the source.
+- Write one fact per bullet point, in concise, direct sentences without filler words or introductory phrases (e.g., do not start with ""This text discusses..."" or ""Summary:"").
+- Do not infer, extrapolate, or include outside information.
+- Target length: {n} sentences maximum.
+
+Text:
+{data}
+
+Summary:","- The paper introduces the Transformer, a new neural network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating recurrence and convolutions.
+- The Transformer model consists of an encoder and decoder, each composed of six identical layers with multi-head self-attention and position-wise feed-forward networks.
+- The model uses scaled dot-product attention and multi-head attention to allow for parallelization and improved performance.
+- The Transformer was trained on WMT 2014 English-to-German and English-to-French translation tasks, achieving state-of-the-art BLEU scores of 28.4 and 41.0, respectively.
+- The model was trained significantly faster than previous models, requiring only 3.5 days on eight GPUs for the English-to-French task.
+- Experiments showed that reducing the attention key size hurt model quality, and that larger models and dropout improved performance.
+- The model used sinusoidal positional encodings, though learned positional embeddings produced nearly identical results."

@@ -71,10 +71,10 @@ def Vector_Store(chunks,embeds,session_id):
 
 ##Retrival
 @traceable
-def retrive(query_embed,sessionid):
+def retrive(query_embed,sessionid,top_k=6):
     result=index.query(
           vector=query_embed,
-          top_k=3,
+          top_k=top_k,
           namespace=sessionid,
           include_values=False,
           include_metadata=True,

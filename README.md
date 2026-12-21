@@ -131,6 +131,7 @@ The baseline had the best overall score. The longer prompt kept more key informa
 
 ## Known Issues and Limitations
 
+- Audio and video summaries depend on automatic transcription. Names, technical terms and mixed-language speech may be transcribed incorrectly, and these errors can carry into the summary. Please check important details against the original.
 - yt-dlp works locally but fails on Streamlit Cloud (HTTP 403), because YouTube blocks datacenter IP ranges.
 - Short videos can be slow. Transcribe polling is the suspected cause, but stages have not been timed.
 - Audio/video is limited to 30 minutes and transcribed as US English.

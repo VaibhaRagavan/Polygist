@@ -1,151 +1,139 @@
 # Polygist
 
+A multimodal summarization app built with Streamlit. Upload a PDF, image, audio or video file, or paste a URL, and get an AI-generated summary, or ask questions about a PDF using RAG.
 
-A multimodal summarization app built with Streamlit. Upload a PDF, image, audio/video file, or paste a URL (including YouTube) and get an AI-generated summary — or ask questions against a PDF using RAG.
-
-**[🔗 Live Demo](https://huggingface.co/spaces/Va24/Polygist)**
+**[🔗 Live Demo](https://huggingface.co/spaces/Va24/Polygist)** (Gradio version)
 
 ![Polygist demo](polygist_demo.gif)
 
-
-
 ## Features
 
-- **Summary tab** — supports PDF, image, audio, video, and direct URLs (including YouTube)
-- **Q&A tab** — PDF-only, RAG-based chat (one PDF per session; refresh to switch)
-- Domain-aware summaries for video/audio transcripts (auto-detects meeting / hospital review / lecture / other)
-- Session-scoped Pinecone namespaces, with scheduled cleanup via GitHub Actions
-- Full request tracing via LangSmith (`@traceable`)
+- **Summary tab:** PDF, image, audio, video and direct URLs (YouTube works in local runs)
+- **Q&A tab:** PDF only, one PDF per session (refresh to switch)
+- Bedrock contextual grounding check on Q&A answers
+- Session-scoped Pinecone namespaces, cleaned up by a scheduled GitHub Action
+- Request tracing with LangSmith
 
-  
 ## Project Structure
 
 ```
 Polygist/
-├── app.py            # Streamlit UI + orchestration — routes input (file/URL) to the
-│                      
-├── extraction.py      # Bedrock calls — image_extraction (single-shot image summary),
-│                      # pdf_extraction (pdfplumber text pull), generate_summary
-│                      
-├── transcribe.py       # AWS Transcribe + S3 — upload_to_s3, start_transcription_job,
-│                       # get_transcription (polling), delete_from_s3 (cleanup)
-├── validation.py        # ffprobe wrapper — get_duration, used to enforce the
-│                        # 30-minute audio/video cap before transcription
-├── pc_store.py            # Pinecone + embeddings — Chunk_Text, Embedding (Titan v2),
-│                          # Vector_Store (batched upsert), retrive (top-k query),
-│                          # all scoped to session_id namespaces
-├── qa.py                  # Bedrock call for Q&A tab — answer() takes a query + 
-│                          # retrieved context and returns a grounded response
-├── cleanup/                # Scheduled Pinecone namespace cleanup (cron job) 
-│                         
-├── .github/                # GitHub Actions workflows (scheduled cleanup, UTC cron)
-├── test_data/              # Sample files for local testing
-├── requirements.txt        # Python deps
-├── packages.txt            # apt deps for Streamlit Cloud (ffmpeg)
-└── .env                    # S3_BUCKET_NAME, PINECONE_API_KEY, LANGSMITH_API_KEY (not committed)
+├── app.py            # Streamlit UI and routing for files and URLs
+├── extraction.py     # Image description, PDF text extraction, summaries
+├── transcribe.py     # S3 upload, Amazon Transcribe, S3 cleanup
+├── validation.py     # ffprobe duration check (30-minute cap)
+├── pc_store.py       # Chunking, Titan embeddings, Pinecone store and retrieval
+├── qa.py             # Answers a question from retrieved context
+├── guardrails/       # Guardrail creation and grounding check
+├── evaluation/       # RAGAS evaluation scripts and results
+├── cleanup/          # Scheduled Pinecone cleanup
+├── .github/          # GitHub Actions workflow
+├── requirements.txt
+└── packages.txt      # apt dependencies (ffmpeg)
 ```
 
 ## Tech Stack
 
 | Layer | Tool |
 |---|---|
-| Frontend | Streamlit |
-| LLM | AWS Bedrock (Nova Lite for generation, Titan Embed Text v2 for embeddings) |
-| Vector store | Pinecone (session-based UUID namespaces) |
-| Audio/video transcription | AWS Transcribe + S3 (staging) |
+| Frontend | Streamlit (Gradio on Hugging Face) |
+| Models | Amazon Nova 2 Lite, Titan Text Embeddings V2 |
+| Vector store | Pinecone |
+| Transcription | Amazon Transcribe and S3 |
 | PDF parsing | pdfplumber |
-| Media validation | ffprobe |
-| YouTube ingestion | yt-dlp (local only — see Known Issues) |
+| YouTube | yt-dlp (local only) |
+| Safety | Bedrock Guardrails |
 | Tracing | LangSmith |
-| Cleanup | GitHub Actions scheduled workflow (cron, UTC) |
-
-## Architecture Notes
-
-- Images and video use single-shot Bedrock calls; only PDFs go through full RAG.
-- URL routing checks `urlparse(url).netloc` **before** making any `requests.get()` call — YouTube URLs return `text/html`, so content-type-based routing alone can't distinguish them.
-- Pinecone records carry a `created_at` timestamp in metadata; cleanup is a scheduled job filtering with `$lte`, one namespace at a time (4MB upsert limit means batching ≤500 vectors/call).
-
-## Known Issues
-
-- **yt-dlp works locally but fails on Streamlit Cloud (HTTP 403).** Streamlit Cloud runs on datacenter IP ranges that YouTube blocks for direct downloads. This affects the YouTube branch in `app.py`'s URL-handling block.
-  - **Fix in progress:** switch to `youtube-transcript-api`, which pulls captions directly (no download), avoiding the IP block. Preferred first-line solution for captioned videos.
-  - **Still needs handling:** videos with no captions available, and auto-generated caption quality/formatting.
-- Pipeline is slow for short videos — no per-stage timing yet to confirm, but Transcribe polling is the suspected bottleneck.
-
 
 ## Flow
 
 ```mermaid
 flowchart TD
     A[User Input] --> B{Input Type}
-
-    B -->|PDF upload| C[pdfplumber extraction]
-    B -->|Image upload/URL| D[Bedrock Nova - single shot]
-    B -->|Audio/Video upload| E[ffprobe duration check]
-    B -->|URL| F{urlparse netloc}
-
-    F -->|YouTube| G[yt-dlp download]
-    F -->|Other URL| H{Content-Type header}
+    B -->|PDF| C[pdfplumber extraction]
+    B -->|Image| D[Nova: describe image]
+    B -->|Audio/Video| E[ffprobe duration check]
+    B -->|URL| F{YouTube?}
+    F -->|Yes| G[yt-dlp download]
+    F -->|No| H{Content-Type}
     H -->|image| D
     H -->|pdf| C
     H -->|audio/video| E
-
     G --> E
     E --> I[S3 upload]
-    I --> J[AWS Transcribe job]
-    J --> K[Poll for completion]
-    K --> L[Delete from S3]
-    L --> M["generate_summary - media_type=video"]
-
-    C --> N["generate_summary - media_type=pdf"]
-    D --> O[Summary Result]
+    I --> J[Amazon Transcribe]
+    J --> M[Summary]
+    C --> M
+    D --> O[Result]
     M --> O
-    N --> O
-
-    C --> P[Chunk Text]
-    P --> Q[Titan Embed v2]
-    Q --> R[Pinecone upsert - session namespace]
-    R --> S[User Question]
-    S --> T[Embed query]
-    T --> U[Pinecone top-3 retrieve]
-    U --> V[Bedrock QA answer]
-    V --> W[Q&A Result]
+    C --> P[Chunk text]
+    P --> Q[Titan embeddings]
+    Q --> R[Pinecone upsert]
+    R --> T[Retrieve top 6 for question]
+    T --> V[Nova: answer]
+    V --> W[Grounding check]
+    W --> X[Q&A Result]
 ```
-
 
 ## Setup
 
+Needs Python 3.11, ffmpeg, AWS credentials, and a Pinecone index named `polygist` (1024 dimensions).
+
 ```bash
 pip install -r requirements.txt
-```
-
-Also requires `ffmpeg` (see `packages.txt` — needed for Streamlit Cloud's apt-based installs).
-
-### Environment variables (`.env`)
-- `S3_BUCKET_NAME`
-- `PINECONE_API_KEY`
-- `LANGSMITH_API_KEY`
-
-### Run
-```bash
 streamlit run app.py
 ```
 
+Add a `.env` file:
+
+```
+PINECONE_API_KEY=
+S3_BUCKET_NAME=
+LANGSMITH_API_KEY=
+GUARDRAIL_ID=
+OPENAI_API_KEY=   # summary evaluation only
+```
+
+To create the guardrail, run `python guardrails/create_gr.py` once and copy the printed ID into `GUARDRAIL_ID`.
+
+## Evaluation
+
+Measured with RAGAS. The evaluation also needs `ragas`, `openai`, `pandas` and `langchain-aws`.
+
+```bash
+python -m evaluation.eval_qa
+python -m evaluation.eval_summary
+```
+
+### Q&A (chunk size 2000, top_k 6)
+
+| Context precision | Context recall | Faithfulness | Answer relevancy |
+|---|---|---|---|
+| 0.70 | 0.99 | 1.00 | 0.81 |
+
+All 25 unrelated questions were refused. These scores measure retrieval and the answer prompt, without the guardrail.
+
+### Summaries (4 files, 3 runs, gpt-4o-mini judge)
+
+| Prompt | Score | QA | Faithfulness |
+|---|---|---|---|
+| Baseline (used) | 0.62 | 0.56 | 0.97 |
+| Bullets | 0.61 | 0.51 | 0.99 |
+| Longer | 0.58 | 0.70 | 0.96 |
+
+The baseline had the best overall score. The longer prompt kept more key information but lost on conciseness. With only four files, small differences are not conclusive.
+
+## Known Issues and Limitations
+
+- yt-dlp works locally but fails on Streamlit Cloud (HTTP 403), because YouTube blocks datacenter IP ranges.
+- Short videos can be slow. Transcribe polling is the suspected cause, but stages have not been timed.
+- Audio/video is limited to 30 minutes and transcribed as US English.
+- Image summaries are not evaluated yet.
+
 ## Roadmap
-- [ ] Replace yt-dlp with `youtube-transcript-api` for cloud compatibility
-- [ ] Per-stage pipeline timing to diagnose slow processing
-- [ ] Chat memory (last ~10 exchanges) in Q&A tab
-- [ ] Adding Q/A for image and videos
 
-## Example
-
-**Summary tab** — upload a video, audio file, PDF, image, or paste a URL:
-
-> Uploaded `Life_as_a_Teacher.mp4` (10.2MB) → transcribed via AWS Transcribe → summarized via Bedrock.
-
-**Q&A tab** — upload a PDF once, then ask follow-up questions grounded in its content:
-
-> **Q:** *(PDF on AWS uploaded)*
-> **A:** AWS provides a highly reliable, scalable, low-cost infrastructure platform in the cloud that powers hundreds of thousands of businesses in 190 countries around the world. It offers a broad set of services including compute power, database, storage, applications, and other IT resources through a cloud services platform via the internet with pay-as-you-go pricing. AWS also provides services for networking and content delivery, IoT, game tech, and more, enabling businesses to respond quickly to changing requirements without large upfront investments in hardware.
->
-> **Follow-up Q:** does aws support machine learning
+- [ ] Grounding check for summaries
+- [ ] Replace yt-dlp with `youtube-transcript-api` for cloud use
+- [ ] Per-stage timing
+- [ ] Chat memory in the Q&A tab
+- [ ] Q&A for images and videos

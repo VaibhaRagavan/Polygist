@@ -32,7 +32,7 @@ def start_transcription_job(bucket,key):
         TranscriptionJobName=job_name,
         Media={'MediaFileUri':media},
         MediaFormat=key.split(".")[-1],
-        LanguageCode="en-US"    
+        IdentifyMultipleLanguages=True,   
     )
     print(response["TranscriptionJob"]["TranscriptionJobName"])
     return response["TranscriptionJob"]["TranscriptionJobName"]

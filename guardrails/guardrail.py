@@ -9,7 +9,7 @@ bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
 def hide_text(inputs):
     return{"summary_chars": len(inputs["summary"]), "has_source": bool(inputs.get("source_text"))}
 
-@traceable(name="Polygist", process_input=hide_text)
+@traceable(name="guardrail_check", process_input=hide_text)
 def check_summary(summary: str, source_text: str = "", question: str = "Summarize this content."):
     try:
         result = bedrock.apply_guardrail(

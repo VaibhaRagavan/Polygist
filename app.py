@@ -21,7 +21,7 @@ st.info(
     "  POLYGIST \n\n"
     "📄 Summary tab: PDF, image, audio, or video.\n\n "
     "🎙️ Audio/video limited to 30 minutes — longer files will be rejected.\n\n "
-    " Copy and paste a URL to get the summary (YouTube links work locally only)\n\n"
+    " Copy and paste a URL to get the summary (YouTube links only works locally  )\n\n"
     "❓ Q&A tab: PDF only, one PDF per session — refresh the page to start a new PDF or session.\n\n"
     "Chat and summary results are not saved between refreshes."
 )

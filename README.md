@@ -120,7 +120,7 @@ GUARDRAIL_VERSION=DRAFT
 OPENAI_API_KEY=   # summary evaluation only
 ```
 
-Create the guardrail in the Amazon Bedrock console with contextual grounding, content filters and PII handling, then copy its ID into `GUARDRAIL_ID`.
+"Run python guardrails/create_gr.py once and copy the printed ID into GUARDRAIL_ID."
 
 ## Evaluation
 

@@ -10,7 +10,7 @@ A multimodal summarization app. Upload a PDF, image, audio or video file, or pas
 
 ### YouTube summary (local run)
 
-YouTube links work only when the app runs locally as gif.
+YouTube links work only when the app runs locally. 
 
 ![Summarising a YouTube link](polygist_youtube_demo.gif)
 
@@ -120,7 +120,9 @@ GUARDRAIL_VERSION=DRAFT
 OPENAI_API_KEY=   # summary evaluation only
 ```
 
-"Run python guardrails/create_gr.py once and copy the printed ID into GUARDRAIL_ID."
+```bash
+Run python guardrails/create_gr.py once and copy the printed ID into GUARDRAIL_ID.
+```
 
 ## Evaluation
 
@@ -134,6 +136,7 @@ python -m evaluation.eval_summary
 ### Q&A
 
 5 PDFs, 25 questions. gpt-oss-120b generated the questions and reference answers, and judged the results.
+The Q&A comparison comes from evaluation/experiments.ipynb
 
 | Chunk size | top_k | Context precision | Context recall | Faithfulness | Answer relevancy |
 |---|---|---|---|---|---|
@@ -147,6 +150,7 @@ All setups used an overlap of 200. 2000 / top 6 was chosen for recall, at some c
 ### Summaries
 
 4 files, 3 runs, gpt-4o-mini judge.
+The prompt comparison from evaluation/prompt_tests.ipynb.
 
 - **QA:** how much of the source's key information made it into the summary
 - **Faithfulness:** how much of the summary is backed by the source

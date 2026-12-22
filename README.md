@@ -4,11 +4,13 @@ A multimodal summarization app. Upload a PDF, image, audio or video file, or pas
 
 **[🔗 Live Demo](https://huggingface.co/spaces/Va24/Polygist)** (Gradio version)
 
+### Streamlit Cloud demo as gif 
+
 ![Polygist demo](polygist_demo.gif)
 
 ### YouTube summary (local run)
 
-YouTube links work only when the app runs locally. The waiting time is sped up 5x.
+YouTube links work only when the app runs locally as gif.
 
 ![Summarising a YouTube link](polygist_youtube_demo.gif)
 

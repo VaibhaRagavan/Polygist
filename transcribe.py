@@ -25,7 +25,8 @@ def upload_to_s3(file_path,ext,sessionid,bucket_name):
 ##Transcription 
 @traceable
 def start_transcription_job(bucket,key):
-    job_name=f"transcription-job-{int(time.time())}"
+    s_id=key.split(".")[0]
+    job_name=f"transcription-job-{int(time.time())}-{s_id}"
     media=f"s3://{bucket}/{key}"
 
     response=transcribe.start_transcription_job(

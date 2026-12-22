@@ -1,16 +1,22 @@
 # Polygist
 
-A multimodal summarization app built with Streamlit. Upload a PDF, image, audio or video file, or paste a URL, and get an AI-generated summary, or ask questions about a PDF using RAG.
+A multimodal summarization app. Upload a PDF, image, audio or video file, or paste a URL, and get an AI-generated summary, or ask questions about a PDF using RAG. This repository holds the Streamlit version.
 
 **[🔗 Live Demo](https://huggingface.co/spaces/Va24/Polygist)** (Gradio version)
 
 ![Polygist demo](polygist_demo.gif)
 
+### YouTube summary (local run)
+
+YouTube links work only when the app runs locally. The waiting time is sped up 5x.
+
+![Summarising a YouTube link](polygist_youtube_demo.gif)
+
 ## Features
 
 - **Summary tab:** PDF, image, audio, video and direct URLs (YouTube works in local runs)
 - **Q&A tab:** PDF only, one PDF per session (refresh to switch)
-- Bedrock contextual grounding check on Q&A answers
+- Bedrock Guardrails check on summaries and Q&A answers, with contextual grounding where source text is available
 - Session-scoped Pinecone namespaces, cleaned up by a scheduled GitHub Action
 - Request tracing with LangSmith
 
@@ -21,10 +27,10 @@ Polygist/
 ├── app.py            # Streamlit UI and routing for files and URLs
 ├── extraction.py     # Image description, PDF text extraction, summaries
 ├── transcribe.py     # S3 upload, Amazon Transcribe, S3 cleanup
-├── validation.py     # ffprobe duration check (30-minute cap)
+├── validation.py     # ffprobe duration check
 ├── pc_store.py       # Chunking, Titan embeddings, Pinecone store and retrieval
 ├── qa.py             # Answers a question from retrieved context
-├── guardrails/       # Guardrail creation and grounding check
+├── guardrails/       # Guardrail check for responses
 ├── evaluation/       # RAGAS evaluation scripts and results
 ├── cleanup/          # Scheduled Pinecone cleanup
 ├── .github/          # GitHub Actions workflow
@@ -52,7 +58,7 @@ flowchart TD
     A[User Input] --> B{Input Type}
     B -->|PDF| C[pdfplumber extraction]
     B -->|Image| D[Nova: describe image]
-    B -->|Audio/Video| E[ffprobe duration check]
+    B -->|Audio/Video| E[Duration check]
     B -->|URL| F{YouTube?}
     F -->|Yes| G[yt-dlp download]
     F -->|No| H{Content-Type}
@@ -62,22 +68,39 @@ flowchart TD
     G --> E
     E --> I[S3 upload]
     I --> J[Amazon Transcribe]
-    J --> M[Summary]
+    J --> M[Nova: summary]
     C --> M
-    D --> O[Result]
-    M --> O
-    C --> P[Chunk text]
-    P --> Q[Titan embeddings]
-    Q --> R[Pinecone upsert]
-    R --> T[Retrieve top 6 for question]
-    T --> V[Nova: answer]
-    V --> W[Grounding check]
-    W --> X[Q&A Result]
+    M --> W[Guardrail check]
+    D --> W
+    W --> O[Result]
+```
+
+### Q&A
+
+```mermaid
+flowchart TD
+    A[PDF] --> B[pdfplumber extraction]
+    B --> C[Chunk text]
+    C --> D[Titan embeddings]
+    D --> E[Pinecone upsert]
+    F[Question] --> G[Titan embedding]
+    E --> H[Retrieve top 6]
+    G --> H
+    H --> I[Nova: answer]
+    I --> J[Guardrail check]
+    J --> K[Result]
 ```
 
 ## Setup
 
-Needs Python 3.11, ffmpeg, AWS credentials, and a Pinecone index named `polygist` (1024 dimensions).
+You need:
+
+- Python 3.11 and ffmpeg
+- AWS credentials with access to Bedrock in `us-east-1`
+- An S3 bucket in `eu-west-1` (Transcribe also runs there)
+- A Pinecone index named `polygist` (1024 dimensions)
+- A Bedrock guardrail in `us-east-1`
+- A LangSmith API key for the EU endpoint
 
 ```bash
 pip install -r requirements.txt
@@ -91,10 +114,11 @@ PINECONE_API_KEY=
 S3_BUCKET_NAME=
 LANGSMITH_API_KEY=
 GUARDRAIL_ID=
+GUARDRAIL_VERSION=DRAFT
 OPENAI_API_KEY=   # summary evaluation only
 ```
 
-To create the guardrail, run `python guardrails/create_gr.py` once and copy the printed ID into `GUARDRAIL_ID`.
+Create the guardrail in the Amazon Bedrock console with contextual grounding, content filters and PII handling, then copy its ID into `GUARDRAIL_ID`.
 
 ## Evaluation
 
@@ -105,27 +129,34 @@ python -m evaluation.eval_qa
 python -m evaluation.eval_summary
 ```
 
-### Q&A (chunk size 2000, top_k 6)
+### Q&A
 
-| Context precision | Context recall | Faithfulness | Answer relevancy |
-|---|---|---|---| 
-| 0.70 | 0.99 | 1.00 | 0.81 |
+5 PDFs, 25 questions. gpt-oss-120b generated the questions and reference answers, and judged the results.
 
-All 25 unrelated questions were refused. These scores measure retrieval and the answer prompt, without the guardrail.
+| Chunk size | top_k | Context precision | Context recall | Faithfulness | Answer relevancy |
+|---|---|---|---|---|---|
+| 2000 | 3 | 0.75 | 0.88 | 0.89 | 0.86 |
+| 2000 | 4 | 0.76 | 0.85 | 0.97 | 0.87 |
+| **2000 (used)** | **6** | 0.70 | 0.99 | 1.00 | 0.81 |
+| 1000 | 6 | 0.81 | 0.92 | 0.94 | 0.84 |
 
-### Summaries (4 files, 3 runs, gpt-4o-mini judge)
+2000 / top 6 was chosen for recall and faithfulness, at some cost to precision and relevancy. All setups refused 25/25 unrelated questions. These scores measure retrieval and the answer prompt, without the guardrail.
 
-QA-> How much source key information made into the summary 
-Faithfulness-> How many of the summary information are backed by source
-Conciseness-> How much the summary shrinks the source text without padding or fluff.
+### Summaries
 
+4 files, 3 runs, gpt-4o-mini judge.
 
-| Prompt | Score | QA | Faithfulness |  Conciseness
+- **QA:** how much of the source's key information made it into the summary
+- **Faithfulness:** how much of the summary is backed by the source
+- **Conciseness:** how much shorter the summary is than the source
+
+| Prompt | Score | QA | Faithfulness | Conciseness |
 |---|---|---|---|---|
-| Baseline (used)| 0.62 | 0.56 | 0.97 | 0.68|
-| Bullets | 0.61 | 0.51 | 0.99 | 0.71|
+| **Baseline (used)** | 0.62 | 0.56 | 0.97 | 0.68 |
+| Bullets | 0.61 | 0.51 | 0.99 | 0.71 |
+| Cover all sections | 0.60 | 0.51 | 0.95 | 0.69 |
+| Keep names and figures | 0.58 | 0.49 | 0.92 | 0.68 |
 | Longer | 0.58 | 0.70 | 0.96 | 0.45 |
-
 
 The baseline had the best overall score. The longer prompt kept more key information but lost on conciseness. With only four files, small differences are not conclusive.
 
@@ -134,12 +165,11 @@ The baseline had the best overall score. The longer prompt kept more key informa
 - Audio and video summaries depend on automatic transcription. Names, technical terms and mixed-language speech may be transcribed incorrectly, and these errors can carry into the summary. Please check important details against the original.
 - yt-dlp works locally but fails on Streamlit Cloud (HTTP 403), because YouTube blocks datacenter IP ranges.
 - Short videos can be slow. Transcribe polling is the suspected cause, but stages have not been timed.
-- Audio/video is limited to 30 minutes and transcribed as US English.
-- Image summaries are not evaluated yet.
+- Audio/video is limited to 30 minutes. A transcription job that takes longer than about 5 minutes times out.
+- Image summaries are not evaluated, and have no grounding check.
 
 ## Roadmap
 
-- [ ] Grounding check for summaries
 - [ ] Replace yt-dlp with `youtube-transcript-api` for cloud use
 - [ ] Per-stage timing
 - [ ] Chat memory in the Q&A tab

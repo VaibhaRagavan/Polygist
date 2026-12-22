@@ -137,12 +137,12 @@ python -m evaluation.eval_summary
 
 | Chunk size | top_k | Context precision | Context recall | Faithfulness | Answer relevancy |
 |---|---|---|---|---|---|
-| 2000 | 3 | 0.75 | 0.88 | 0.89 | 0.86 |
-| 2000 | 4 | 0.76 | 0.85 | 0.97 | 0.87 |
-| **2000 (used)** | **6** | 0.70 | 0.99 | 1.00 | 0.81 |
-| 1000 | 6 | 0.81 | 0.92 | 0.94 | 0.84 |
+| 2000 | 3 | 0.723 | 0.868 | 0.882 | 0.847 |
+| 2000 | 4 | 0.778 | 0.88 | 0.954 | 0.85 |
+| **2000 (used)** | **6** | 0.719 | 0.994 | 0.879 | 0.802 |
+| 1000 | 6 | 0.741 | 0.94 | 0.943 | 0.866 |
 
-2000 / top 6 was chosen for recall and faithfulness, at some cost to precision and relevancy. All setups refused 25/25 unrelated questions. These scores measure retrieval and the answer prompt, without the guardrail.
+All setups used an overlap of 200. 2000 / top 6 was chosen for recall, at some cost to precision, faithfulness and answer relevancy compared with 1000 / top 6. All setups refused 25/25 unrelated questions. These scores measure retrieval and the answer prompt, without the guardrail.
 
 ### Summaries
 

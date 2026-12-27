@@ -1,8 +1,8 @@
 import boto3 
 import uuid, time ,json
-from extraction import pdf_extraction
-from qa import answer
-from pc_store import retrive,Chunk_Text,Embedding,Vector_Store, index
+from polygist.extraction import pdf_extraction
+from polygist.qa import answer
+from polygist.pc_store import retrive,Chunk_Text,Embedding,Vector_Store, index
 import boto3
 from langchain_aws import BedrockEmbeddings,ChatBedrockConverse
 from ragas.llms import LangchainLLMWrapper
@@ -14,7 +14,8 @@ from ragas.metrics import(faithfulness,
 
 REGION = "us-east-1"
 JUDGE_MODEL = "openai.gpt-oss-120b-1:0"
-FILES = ["./test_data/aws-overview.pdf","./eval_qa_set/doc1.pdf","./eval_qa_set/doc2.pdf","./eval_qa_set/doc3.pdf","./eval_qa_set/doc4.pdf"]
+FILES=["../test_data/aws-overview.pdf","./data/qa/doc1.pdf","./data/qa/doc2.pdf","./data/qa/doc3.pdf","./data/qa/doc4.pdf"]
+
 UNRELATED = ["Who won the 2022 FIFA World Cup?",
              "How do I make a sourdough starter?",
              "What happend during world war2 ?",

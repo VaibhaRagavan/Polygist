@@ -8,22 +8,23 @@ from openai import AsyncOpenAI
 from ragas.llms import llm_factory
 from ragas.metrics.collections import Faithfulness, SummaryScore
 
-from extraction import generate_summary, pdf_extraction
-from transcribe import (delete_from_s3, get_transcription,
+from polygist.extraction import generate_summary, pdf_extraction
+from polygist.transcribe import (delete_from_s3, get_transcription,
                         start_transcription_job, upload_to_s3)
 
 load_dotenv()
 BUCKET = os.getenv("S3_BUCKET_NAME")
-VIDEO_FILES = ["./eval_summary_set/medical_report.mp4",
-               "./eval_summary_set/news_recap.mp4"]
-PDF_FILES = ["./eval_summary_set/story.pdf",
-             "./eval_summary_set/Transformer.pdf"]
+VIDEO_FILES = ["./data/summary/medical_report.mp4",
+               "./data/summary/news_recap.mp4"]
+PDF_FILES = ["./data/summary/story.pdf",
+             "./data/summary/Transformer.pdf"]
 
 
 def video_content(path):
     name = upload_to_s3(path, "mp4", str(uuid.uuid4()), BUCKET)
     try:
-        return get_transcription(start_transcription_job(BUCKET, name))
+        transcript, segments = get_transcription(start_transcription_job(BUCKET, name))
+        return transcript
     finally:
         delete_from_s3(name, BUCKET)
 

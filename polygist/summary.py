@@ -1,7 +1,7 @@
 from langsmith import traceable
 from guardrails import guardrail
-import extraction,transcribe,pc_store
-import qa 
+import polygist.extraction as extraction,polygist.transcribe as transcribe,polygist.pc_store as pc_store
+import polygist.qa as qa 
 import streamlit as st
 import boto3
 bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
@@ -81,36 +81,7 @@ def video_summary(visual,transcript,segments):
             inferenceConfig=config,    )
 
     summary=response["output"]["message"]["content"][0]["text"]
-    return make_safe(summary, visual + transcript + str(segments))
+    source=f"Visual decription:\n{visual}\n\nTranscript:\n{transcript}"
+    return make_safe(summary, source)
 
 
-@traceable
-def result_qa(query, file, session_id,file_type):
-    if file and not st.session_state.get("qa_processed"):
-        if file_type == "pdf":
-            data = extraction.pdf_extraction(file)
-        if file_type in("jpeg", "png", "jpg"):
-            data= extraction.image_extraction(file, file_type)
-        if file_type =="mp3":
-            transcript, segments = audio_video_transcript(file, file_type, 10, session_id)
-            data = audio_summary(transcript)
-        if file_type =="mp4":
-            transcript, segments = audio_video_transcript(file, file_type, 10, session_id)
-            visual = transcribe.visual_summary(file)
-            data = video_summary(visual, transcript, segments)
-
-        chunks = pc_store.Chunk_Text(data)
-        embeb = [pc_store.Embedding(chunk) for chunk in chunks]
-        pc_store.Vector_Store(chunks, embeb, session_id)
-        st.session_state["qa_processed"] = True
-
-    if query and st.session_state.get("qa_processed"):
-        embed_query = pc_store.Embedding(query)
-        retrived_data = pc_store.retrive(embed_query, session_id)
-        result = qa.answer(query, retrived_data)
-        if "enough information" in result.lower():
-            return result
-        source=retrived_data if isinstance(retrived_data,str) else "\n".join(map(str,retrived_data))
-        return make_safe(result,source,embed_query)
-
-    return None

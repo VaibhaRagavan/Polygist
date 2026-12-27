@@ -22,7 +22,7 @@ Summary:"""
 
 def image_extraction(image_bytes,image_format):
     model_id="us.amazon.nova-2-lite-v1:0"
-    prompt=f"Desribe this image in 5line"
+    prompt=f"Desribe this image in 5line with entity details in the images if ."
     message=[{
         "role":"user",
         "content":[{"text":prompt},

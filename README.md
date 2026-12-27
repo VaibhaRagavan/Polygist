@@ -140,12 +140,21 @@ The Q&A comparison comes from evaluation/experiments.ipynb
 
 | Chunk size | top_k | Context precision | Context recall | Faithfulness | Answer relevancy |
 |---|---|---|---|---|---|
+<<<<<<< HEAD
 | 2000 | 3 | 0.723 | 0.868 | 0.882 | 0.847 |
 | 2000 | 4 | 0.778 | 0.88 | 0.954 | 0.85 |
 | **2000 (used)** | **6** | 0.719 | 0.994 | 0.879 | 0.802 |
 | 1000 | 6 | 0.741 | 0.94 | 0.943 | 0.866 |
 
 All setups used an overlap of 200. 2000 / top 6 was chosen for recall, at some cost to precision, faithfulness and answer relevancy compared with 1000 / top 6. All setups refused 25/25 unrelated questions. These scores measure retrieval and the answer prompt, without the guardrail.
+=======
+| 2000 | 3 | 0.72 | 0.87 | 0.88 | 0.85 |
+| 2000 | 4 | 0.78 | 0.88 | 0.95 | 0.85 |
+| **2000 (used)** | **6** | 0.72 | 0.99 | 0.88 | 0.80 |
+| 1000 | 6 | 0.74 | 0.94 | 0.94 | 0.87 |
+
+All setups used an overlap of 200. 2000 / top 6 was chosen for its recall. The trade-off is that 1000 / top 6 scored higher on precision, faithfulness and answer relevancy. With 25 questions, scores can shift between runs. All setups refused 25/25 unrelated questions. These scores measure retrieval and the answer prompt, without the guardrail.
+>>>>>>> 6eba801 (transcription name)
 
 ### Summaries
 

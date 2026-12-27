@@ -1,11 +1,11 @@
 import streamlit as st
-import extraction,pc_store,transcribe,qa,validation
+import validation,summary,transcribe 
 import uuid,requests,tempfile
 from urllib.parse import urlparse
 import os,yt_dlp
 from langsmith import traceable
 from dotenv import load_dotenv
-from guardrails import guardrail
+
 
 load_dotenv()
 os.environ["LANGSMITH_API_KEY"] = os.getenv("LANGSMITH_API_KEY") or st.secrets["LANGSMITH_API_KEY"]
@@ -29,43 +29,6 @@ st.info(
 tab1, tab2 = st.tabs(["Summary", "Q&A"])
 
 
-def make_safe(text, source="", question="Summarize this content."):
-    safe, scores = guardrail.check_summary(text, source, question)
-    print("Guardrail scores:", scores)
-    return safe
-
-
-@traceable
-def pdf_summary(file):
-    extract = extraction.pdf_extraction(file)
-    summary = extraction.generate_summary(extract, "pdf")
-    return make_safe(summary, extract)
-
-
-@traceable
-def image_summary(image_bytes, image_format):
-    details = extraction.image_extraction(image_bytes, image_format)
-    return make_safe(details)
-
-
-@traceable
-def audio_video_summary(file_path, ext, duration, session_id):
-    if duration > 1800:
-        return "Upload Video within 30mins duration"
-
-    bucket_name = transcribe.bucket_name
-    file_name = transcribe.upload_to_s3(file_path, ext, session_id, bucket_name)
-    try:
-        job_name = transcribe.start_transcription_job(bucket_name, file_name)
-        transcript = transcribe.get_transcription(job_name)
-        summary = extraction.generate_summary(transcript, "video")
-        return make_safe(summary, transcript)
-    except Exception as e:
-        return f"Transcription failed: {e}"
-    finally:
-        transcribe.delete_from_s3(file_name, bucket_name)
-
-
 with tab1:
     prompt = st.chat_input("Ask for the Summary", accept_file=True, file_type=["pdf", "jpeg", "png", "jpg", "mp3", "mp4","mpeg"])
 
@@ -73,15 +36,15 @@ with tab1:
         file = prompt.files[0]
         if file.type == "application/pdf":
             with st.spinner("Processing..."):
-                st.session_state["summary_result"] = pdf_summary(file)
+                st.session_state["summary_result"] = summary.pdf_summary(file)
 
         elif file.type in ("image/jpeg", "image/png", "image/jpg"):
             with st.spinner("Processing..."):
                 image_bytes = file.read()
                 image_format = file.type.split("/")[-1]
-                st.session_state["summary_result"] = image_summary(image_bytes, image_format)
+                st.session_state["summary_result"] = summary.image_summary(image_bytes, image_format)
 
-        elif file.type in ("audio/mp3", "audio/mpeg", "video/mp4"):
+        elif file.type in ("audio/mp3", "audio/mpeg"):
             tmp_path = None
             try:
                 ext = file.type.split("/")[-1]
@@ -92,10 +55,27 @@ with tab1:
                     tmp_path = tmp.name
                 duration = validation.get_duration(tmp_path)
                 with st.spinner("Processing..."):
-                    st.session_state["summary_result"] = audio_video_summary(tmp_path, ext, duration, st.session_state.session_id)
+                    transcript,_=summary.audio_video_transcript(tmp_path, ext, duration, st.session_state.session_id)
+                    st.session_state["summary_result"] = summary.audio_summary(transcript)
             finally:
                 if tmp_path and os.path.exists(tmp_path):
                     os.remove(tmp_path)
+        elif file.type=="video/mp4":
+            tmp_path = None
+            try:
+                ext = file.type.split("/")[-1]
+                with tempfile.NamedTemporaryFile(delete=False, suffix=f".{ext}") as tmp:
+                    tmp.write(file.read())
+                    tmp_path = tmp.name
+                duration = validation.get_duration(tmp_path)
+                with st.spinner("Processing..."):
+                    transcript,segments=summary.audio_video_transcript(tmp_path, ext, duration, st.session_state.session_id)
+                    visual=transcribe.visual_summary(tmp_path)
+                    st.session_state["summary_result"] = summary.video_summary(visual, transcript, segments)
+            finally:
+                if tmp_path and os.path.exists(tmp_path):
+                    os.remove(tmp_path)
+
         else:
             st.write("Unsupported file type")
 
@@ -119,7 +99,10 @@ with tab1:
                         ext = info.get("ext")
 
                     with st.spinner("Processing..."):
-                        st.session_state["summary_result"] = audio_video_summary(tmp_path, ext, duration, st.session_state.session_id)
+                        transcript,segments=summary.audio_video_transcript(tmp_path, ext, duration, st.session_state.session_id)
+                        visual=summary.visual_summary(tmp_path)
+                        st.session_state["summary_result"] = summary.video_summary(visual, transcript, segments)
+
                 finally:
                     if tmp_path and os.path.exists(tmp_path):
                         os.remove(tmp_path)
@@ -134,7 +117,7 @@ with tab1:
 
                 if ext in ("jpeg", "png", "jpg"):
                     with st.spinner("Processing..."):
-                        st.session_state["summary_result"] = image_summary(data, ext)
+                        st.session_state["summary_result"] = summary.image_summary(data, ext)
 
                 elif ext in ("pdf", "mp3", "mp4"):
                     tmp_path = None
@@ -144,10 +127,16 @@ with tab1:
                             tmp_path = tmp.name
                         with st.spinner("Processing..."):
                             if ext == "pdf":
-                                st.session_state["summary_result"] = pdf_summary(tmp_path)
+                                st.session_state["summary_result"] = summary.pdf_summary(tmp_path)
+                            if ext =="mp3":
+                                duration = validation.get_duration(tmp_path)
+                                transcript,_=summary.audio_video_transcript(tmp_path, ext, duration, st.session_state.session_id)
+                                st.session_state["summary_result"] = summary.audio_summary(transcript)
                             else:
                                 duration = validation.get_duration(tmp_path)
-                                st.session_state["summary_result"] = audio_video_summary(tmp_path, ext, duration, st.session_state.session_id)
+                                transcript,segments=summary.audio_video_transcript(tmp_path, ext, duration, st.session_state.session_id)
+                                visual=summary.visual_summary(tmp_path)
+                                st.session_state["summary_result"] = summary.video_summary(visual,transcript,segments)
                     finally:
                         if tmp_path and os.path.exists(tmp_path):
                             os.remove(tmp_path)
@@ -159,38 +148,19 @@ with tab1:
         st.write(st.session_state["summary_result"])
 
 
-@traceable
-def result_qa(query, file, session_id):
-    if file and not st.session_state.get("qa_processed"):
-        pdf_data = extraction.pdf_extraction(file)
-        pdf_chunks = pc_store.Chunk_Text(pdf_data)
-        pdf_embeb = [pc_store.Embedding(chunk) for chunk in pdf_chunks]
-        pc_store.Vector_Store(pdf_chunks, pdf_embeb, session_id)
-        st.session_state["qa_processed"] = True
-
-    if query and st.session_state.get("qa_processed"):
-        embed_query = pc_store.Embedding(query)
-        retrived_data = pc_store.retrive(embed_query, session_id)
-        result = qa.answer(query, retrived_data)
-        source = retrived_data if isinstance(retrived_data, str) else "\n".join(map(str, retrived_data))
-        return make_safe(result, source, query)
-
-    return None
-
-
 with tab2:
-    prompt = st.chat_input("Enter your question and upload the pdf ", accept_file=True, file_type=["pdf"])
+    prompt = st.chat_input("Enter your question and upload your file ", accept_file=True, file_type=["pdf", "jpeg", "png", "jpg", "mp3", "mp4","mpeg"])
     if prompt:
         query = prompt.text
         files = prompt.files
         file = files[0] if files else None
-
+        file_type= file.type.split("/")[-1] 
         if (file and not st.session_state.get("qa_processed")) or (query and st.session_state.get("qa_processed")):
             with st.spinner("Processing..."):
-                result = result_qa(query, file, st.session_state.session_id)
+                result = summary.result_qa(query, file, st.session_state.session_id,file_type)
             if result:
                 st.write(result)
             elif not query:
-                st.write("PDF uploaded.please type your question")
+                st.write("Source uploaded.please type your question")
         elif query and not st.session_state.get("qa_processed"):
-            st.write("Please attach a pdf along with your question first")
+            st.write("Please attach a Source file along with your question first")
